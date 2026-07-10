@@ -13,7 +13,19 @@ The Toolbox web app served from your Pi at `http://<pi-ip>:8080/`, with the netw
 - A WLAN Pi on a stock WLAN Pi OS image. Verified against **OS 3.4.4 on an R4**.
 - SSH or console access to the Pi.
 
-## Install
+## Install (one line)
+
+On the Pi, over SSH or console:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/keithrparsons/wlan-pros-toolbox-pi/main/pi-install.sh | sudo bash
+```
+
+This downloads the latest release bundle, runs the hosting kit's installer, and prints the URL to open. Then open `http://<pi-ip>:8080/` in a browser.
+
+## Install manually
+
+If you would rather not pipe a script to `sudo`, do it by hand:
 
 1. Download the latest `wlanpros-toolbox-on-pi.zip` from [Releases](../../releases).
 2. Copy it to the Pi and unzip, then run the installer from inside `pi-hosting-kit`, pointing it at the web build:
@@ -30,11 +42,7 @@ Full steps are in `INSTALL.txt` inside the download.
 ## Notes
 
 - The default install serves **plain HTTP with no authentication**, intended for your own device on your own LAN. Do not expose port 8080 to the internet.
-- Do **not** pass `--image-prep`. That flag is the destructive golden-image build path (it strips sudo, forces key-only SSH, turns on TLS and auth, and wipes secrets) and is not what you want for a normal install.
-
-## Coming soon
-
-A one-line installer (`curl … | sudo bash`) so you can install without downloading anything by hand.
+- Do **not** pass `--image-prep`. That flag is the destructive golden-image build path (it strips sudo, forces key-only SSH, turns on TLS and auth, and wipes secrets) and is not what you want for a normal install. The one-line installer never passes it.
 
 ## Credit
 
