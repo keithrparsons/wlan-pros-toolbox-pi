@@ -3,7 +3,7 @@
 #
 # Fetches the published v0.1.0 release bundle (pi-hosting-kit + toolbox-web) and
 # runs the kit's own install.sh to host the Toolbox web app on this WLAN Pi at
-#     http://<pi-ip>:8080/
+#     http://<pi-ip>:8888/
 #
 # Intended for:
 #     curl -fsSL https://raw.githubusercontent.com/keithrparsons/wlan-pros-toolbox-pi/main/pi-install.sh | sudo bash
@@ -11,7 +11,7 @@
 # This is the interim community installer. It installs the Toolbox additively
 # onto a Pi you already own (stock WLAN Pi OS, verified against OS 3.4.4 on an
 # R4). It serves plain HTTP with NO authentication — for your own device on your
-# own LAN only. Do not expose port 8080 to the internet.
+# own LAN only. Do not expose port 8888 to the internet.
 #
 # It deliberately does NOT pass --image-prep to the inner installer. That flag is
 # the destructive golden-image build path (strips sudo, forces key-only SSH,
@@ -100,6 +100,6 @@ PI_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
 echo
 log "WLAN Pros Toolbox is installed."
 log "Open it from another host on your LAN:"
-printf '        http://%s:8080/\n' "$PI_IP"
+printf '        http://%s:8888/\n' "$PI_IP"
 echo
-log "Health check: curl -s http://$PI_IP:8080/toolboxapi/health"
+log "Health check: curl -s http://$PI_IP:8888/toolboxapi/health"
